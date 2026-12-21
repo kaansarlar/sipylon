@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sipylon | Kodsuz bilimsel analiz ve hata kontrolü</title>
+<meta name="description" content="Sipylon: bilimsel araştırmalar için kodsuz veri analizi ve güvenilirlik değerlendirmesine odaklanan Ar-Ge prototipi.">
+<meta property="og:title" content="Sipylon">
+<meta property="og:description" content="Araştırmacılar için kodsuz bilimsel analiz ve hata kontrolü">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.png" type="image/png">
+<style>
+:root{--bg:#0B1220;--card:#102034;--card2:#14283C;--line:#203B50;--text:#F8FAFC;--muted:#C1CEDA;--dim:#8FA3B8;--teal:#2DD4BF;--orange:#F59E0B;--navy:#0B1B33}
+*{box-sizing:border-box;margin:0;padding:0}
+html.motion{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--teal);text-decoration:none}
+img{max-width:100%;height:auto}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:24px}
+#top{scroll-margin-top:65px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav img{height:34px;display:block}
+.nav nav{display:flex;gap:22px;align-items:center;font-size:15px}
+.nav nav a{color:var(--muted)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.lang button.on{background:var(--teal);color:var(--bg);font-weight:600}
+section{padding-block:72px}
+section[id]{scroll-margin-top:16px}
+.eyebrow{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+.lead{color:var(--muted);font-size:19px;max-width:620px;margin:18px 0 28px}
+.intro{position:relative;isolation:isolate;background:radial-gradient(ellipse at 77% 65%,#137d821c,transparent 52%),radial-gradient(ellipse at 6% 105%,#1f518b24,transparent 46%)}
+.waves{position:absolute;inset:auto 0 0;z-index:-1;width:100%;height:clamp(132px,16vw,244px);pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(24px,3vw,40px);padding-block:54px}
+.hero h1{font-size:clamp(34px,4.25vw,50px)}
+.hero-media{grid-column:2;grid-row:1 / span 2;align-self:center;min-width:0;scroll-margin-top:84px}
+.hero-media video{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:14px;background:var(--bg);outline:1px solid #2c465b;box-shadow:0 20px 48px #0005,0 0 60px #2dd4bf0a}
+.hero-media video:focus-visible,.gallery img:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hero-media a{display:inline-block;margin-top:10px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:16px}
+.btn.primary{background:var(--teal);color:var(--bg)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:#0b1220bf}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--dim)}
+.badges span{border:1px solid var(--line);border-radius:20px;padding:4px 12px;background:#0b1220b8}
+.leak{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.stat{display:flex;gap:18px;margin:22px 0}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;flex:1}
+.stat b{display:block;position:relative;font-size:42px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat b span{position:absolute;inset:0;background:var(--card);user-select:none;pointer-events:none}
+.stat small{color:var(--dim);font-size:14px}
+.o{color:var(--orange)} .t{color:var(--teal)}
+.note{color:var(--dim);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card p{color:var(--muted);font-size:15px}
+.card .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--orange);border:1px solid var(--orange);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.icon{width:36px;height:36px;border-radius:9px;background:var(--card2);display:grid;place-items:center;margin-bottom:12px}
+.icon svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+
+.gallery figure{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gallery img{width:100%;display:block;cursor:zoom-in}
+.gallery figcaption{position:relative;background:var(--card);padding:10px 14px;font-size:14px;color:var(--muted)}
+.gallery figure:focus-within{outline:2px solid var(--teal);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  .motion .grid .card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+  .motion .grid .card:hover{transform:translateY(-4px);border-color:#2dd4bf9e;box-shadow:0 9px 24px #020a1666,0 0 18px #2dd4bf12}
+  .motion .gallery img{transition:transform .38s cubic-bezier(.2,.6,.35,1)}
+  .motion .gallery img:hover{transform:scale(1.035)}
+}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.steps .card b{color:var(--teal);font-size:28px;display:block;margin-bottom:6px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.proof b{font-size:30px;color:var(--teal);display:block}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.team .role{color:var(--teal);font-size:14px;font-weight:600}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:44px;text-align:center}
+.cta p{color:var(--muted);max-width:620px;margin:10px auto 24px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lightbox{border:0;margin:auto;background:transparent;max-width:none;max-height:none;cursor:zoom-out}
+.lightbox::backdrop{background:rgba(0,0,0,.88)}
+.lightbox img{display:block;max-width:96vw;max-height:94vh;max-height:94dvh;border-radius:8px}
+body:has(.lightbox[open]){overflow:hidden}
+@media(max-width:900px){
+  .hero{padding-block:32px;row-gap:24px}
+  .hero-media{grid-column:1;grid-row:2}
+  .hero .lead{margin:14px 0 0}
+  .hero h1{font-size:clamp(32px,6vw,44px)}
+}
+@media(max-width:560px){
+  .hero{padding-block:26px 36px;row-gap:20px}
+  .hero .lead{font-size:17px}
+  .hero .btns{gap:10px}
+  .hero .btn{padding:10px 14px;font-size:15px;text-align:center;flex:auto}
+  .hero .badges{margin-top:16px;gap:7px}
+  .hero-media video{border-radius:10px}
+  .stat{gap:10px}
+  .stat div{padding:14px 10px}
+  .stat b{font-size:clamp(26px,8.2vw,38px)}
+  .nav nav{gap:14px}
+}
+@media(max-width:900px){.hero,.leak{grid-template-columns:1fr}.grid,.team{grid-template-columns:repeat(2,1fr)}.gallery,.steps,.proof{grid-template-columns:1fr 1fr}.nav nav a{display:none}}
+@media(max-width:560px){.grid,.team,.gallery,.steps,.proof{grid-template-columns:1fr}section{padding-block:52px}section[id]{scroll-margin-top:32px}.cta{padding:28px 20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" aria-label="Sipylon"><img src="img/logo.svg" alt="Sipylon"></a>
+  <nav>
+    <a href="#moduller" data-tr="Modüller" data-en="Modules">Modüller</a>
+    <a href="#ekranlar" data-tr="Ekranlar" data-en="Screens">Ekranlar</a>
+    <a href="#ekip" data-tr="Uzmanlıklar" data-en="Expertise">Uzmanlıklar</a>
+    <a href="#iletisim" data-tr="Proje durumu" data-en="Project status">Proje durumu</a>
+    <div class="lang" role="group" aria-label="Dil / Language"><button id="b-tr" class="on" onclick="setLang('tr')">TR</button><button id="b-en" onclick="setLang('en')">EN</button></div>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="intro">
+<canvas class="waves" aria-hidden="true"></canvas>
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow" data-tr="Ar-Ge prototipi" data-en="R&D prototype">Ar-Ge prototipi</div>
+    <h1 data-tr="Bu sonuca güvenebilir miyim?" data-en="Can I trust this result?">Bu sonuca güvenebilir miyim?</h1>
+    <p class="lead" data-tr="Sipylon, araştırmacıların bilimsel verilerini kod yazmadan analiz etmesine ve olası veri güvenilirliği sorunlarını değerlendirmesine yardımcı olmak üzere geliştirilmektedir." data-en="Sipylon is being developed to help researchers analyse scientific data without writing code and assess potential data reliability issues.">Sipylon, araştırmacıların bilimsel verilerini kod yazmadan analiz etmesine ve olası veri güvenilirliği sorunlarını değerlendirmesine yardımcı olmak üzere geliştirilmektedir.</p>
+  </div>
+  <div class="hero-media" id="tanitim">
+    <video id="film" width="960" height="540" aria-label="Sipylon tanıtım videosu" autoplay muted loop controls playsinline preload="metadata"></video>
+    <p class="film-error" hidden><a href="video/sipylon-tr.mp4?v=rd" data-tr="Videoyu doğrudan aç" data-en="Open video directly">Videoyu doğrudan aç</a></p>
+    <noscript><a href="video/sipylon-tr.mp4">Türkçe video</a> · <a href="video/sipylon-en.mp4?v=rd">English video</a></noscript>
+  </div>
+  <div>
+    <div class="btns">
+      <a class="btn primary" href="#iletisim" data-tr="Proje hakkında" data-en="About the project">Proje hakkında</a>
+      <a class="btn ghost" href="#moduller" data-tr="Modülleri görün" data-en="See the modules">Modülleri görün</a>
+    </div>
+    <div class="badges">
+      <span data-tr="Kodsuz" data-en="No code">Kodsuz</span>
+      <span data-tr="Türkçe ve İngilizce" data-en="Turkish and English">Türkçe ve İngilizce</span>
+      <span data-tr="Bilimsel araştırma odaklı" data-en="Research-focused">Bilimsel araştırma odaklı</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<section style="background:#0D1626">
+  <div class="wrap">
+    <div class="eyebrow" data-tr="Bilimsel güvenilirlik" data-en="Scientific reliability">Bilimsel güvenilirlik</div>
+    <h2 data-tr="Yalnızca sonuç değil, sonuçlara duyulan güven" data-en="Beyond results: confidence in the analysis">Yalnızca sonuç değil, sonuçlara duyulan güven</h2>
+    <div class="steps">
+      <div class="card"><h3 data-tr="Veri kalitesi" data-en="Data quality">Veri kalitesi</h3><p data-tr="Bilimsel verilerde olası sorunların fark edilmesini destekler." data-en="Supports the identification of potential issues in scientific data.">Bilimsel verilerde olası sorunların fark edilmesini destekler.</p></div>
+      <div class="card"><h3 data-tr="Doğrulama" data-en="Validation">Doğrulama</h3><p data-tr="Analizlerin güvenilirliğini değerlendirmeye yardımcı olur." data-en="Helps researchers assess the reliability of analyses.">Analizlerin güvenilirliğini değerlendirmeye yardımcı olur.</p></div>
+      <div class="card"><h3 data-tr="Yorumlama" data-en="Interpretation">Yorumlama</h3><p data-tr="Araştırmacının sonuçları bilinçli biçimde incelemesini kolaylaştırır." data-en="Helps researchers interpret results thoughtfully.">Araştırmacının sonuçları bilinçli biçimde incelemesini kolaylaştırır.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="moduller">
+  <div class="eyebrow" data-tr="Analiz bölümleri" data-en="Analysis sections">Analiz bölümleri</div>
+  <h2 data-tr="Bilimsel araştırmalar için tek platform" data-en="One platform for scientific research">Bilimsel araştırmalar için tek platform</h2>
+  <div class="grid">
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6.5 10.3 11M7 17.5l3.3-4.5M13.7 11 17 6.5M13.7 13l3.3 4.5"/></svg></div><h3 data-tr="Makine öğrenmesi" data-en="Machine learning">Makine öğrenmesi</h3><p data-tr="Kodsuz makine öğrenmesi ve analiz güvenilirliğinin değerlendirilmesi." data-en="No-code machine learning and assessment of analysis reliability.">Kodsuz makine öğrenmesi ve analiz güvenilirliğinin değerlendirilmesi.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg></div><h3 data-tr="Veri ve istatistik" data-en="Data and statistics">Veri ve istatistik</h3><p data-tr="Veri denetimi, korelasyon, t testi ve eksik veri yönetimi." data-en="Data audit, correlation, t-tests and missing-data handling.">Veri denetimi, korelasyon, t testi ve eksik veri yönetimi.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 19h3l2-3 2 3 3-13 3 13 2-4 2 4h3"/></svg></div><h3>XRD</h3><p data-tr="Tepe bulma, Scherrer ve Williamson–Hall, tüm desen uyumu." data-en="Peak finding, Scherrer and Williamson–Hall, whole-pattern fitting.">Tepe bulma, Scherrer ve Williamson–Hall, tüm desen uyumu.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 18H12C15.5 18 14.5 6 18 6H22M22 6H12C8.5 6 9.5 18 6 18H2"/></svg></div><h3 data-tr="Manyetik ölçüm" data-en="Magnetic measurements">Manyetik ölçüm</h3><p data-tr="M(T) ve M(H) verisinden manyetokalorik etki, Curie sıcaklığı, histerezis." data-en="Magnetocaloric effect, Curie temperature and hysteresis from M(T) and M(H) data.">M(T) ve M(H) verisinden manyetokalorik etki, Curie sıcaklığı, histerezis.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M6 8l6-4 6 4v8l-6 4-6-4z"/><path d="M6 8l6 4 6-4M12 12v8"/><circle cx="12" cy="12" r="1.3"/></svg></div><h3 data-tr="Malzeme araçları" data-en="Materials tools">Malzeme araçları</h3><p data-tr="Alaşım tanımlayıcıları ve çekme testi (Instron) analizi." data-en="Alloy descriptors and tensile test (Instron) analysis.">Alaşım tanımlayıcıları ve çekme testi (Instron) analizi.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div><h3 data-tr="Hücre kültürü" data-en="Cell culture">Hücre kültürü</h3><p data-tr="Harfli grup karşılaştırma, IC50 ve ısı haritası." data-en="Compact letter display, IC50 and heat maps.">Harfli grup karşılaştırma, IC50 ve ısı haritası.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div><h3 data-tr="Klinik araştırma" data-en="Clinical research">Klinik araştırma</h3><p data-tr="ROC/AUC, lojistik regresyon, Kaplan–Meier ve Cox." data-en="ROC/AUC, logistic regression, Kaplan–Meier and Cox.">ROC/AUC, lojistik regresyon, Kaplan–Meier ve Cox.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v4"/></svg></div><h3 data-tr="Optik" data-en="Optics">Optik</h3><p data-tr="Tauc bant aralığı, Swanepoel, fototermal verim, tepe uydurma." data-en="Tauc band gap, Swanepoel, photothermal efficiency, peak fitting.">Tauc bant aralığı, Swanepoel, fototermal verim, tepe uydurma.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px" data-tr="Klinik modül araştırma amaçlıdır; tanı veya tedavi kararı için kullanılmaz." data-en="The clinical module is for research use only, not for diagnosis or treatment decisions.">Klinik modül araştırma amaçlıdır; tanı veya tedavi kararı için kullanılmaz.</p>
+</section>
+
+<section style="background:#0D1626" id="ekranlar">
+  <div class="wrap">
+    <div class="eyebrow" data-tr="Program ekranları" data-en="Screens">Program ekranları</div>
+    <h2 data-tr="Gerçek ekranlar, örnek verilerle" data-en="Real screens, with example data">Gerçek ekranlar, örnek verilerle</h2>
+    <div class="gallery">
+      <figure><img loading="lazy" src="img/00-baslangic-tr.webp" data-img="00-baslangic" alt="Sipylon başlangıç ekranı" width="1200" height="828"><figcaption data-tr="Başlangıç ekranı" data-en="Start screen">Başlangıç ekranı</figcaption></figure>
+      <figure><img loading="lazy" src="img/16-mht-tr.webp" data-img="16-mht" alt="" width="1200" height="828"><figcaption data-tr="Manyetokalorik etki (ΔS_M)" data-en="Magnetocaloric effect (ΔS_M)">Manyetokalorik etki (ΔS_M)</figcaption></figure>
+      <figure><img loading="lazy" src="img/13-xrd-tr.webp" data-img="13-xrd" alt="" width="1200" height="828"><figcaption data-tr="XRD tepe analizi" data-en="XRD peak analysis">XRD tepe analizi</figcaption></figure>
+      <figure><img loading="lazy" src="img/23-mekanik-tr.webp" data-img="23-mekanik" alt="" width="1200" height="828"><figcaption data-tr="Çekme testi" data-en="Tensile test">Çekme testi</figcaption></figure>
+      <figure><img loading="lazy" src="img/34-harfli-tr.webp" data-img="34-harfli" alt="" width="1200" height="828"><figcaption data-tr="Harfli grup karşılaştırma" data-en="Compact letter display">Harfli grup karşılaştırma</figcaption></figure>
+      <figure><img loading="lazy" src="img/33-sagkalim-tr.webp" data-img="33-sagkalim" alt="" width="1200" height="828"><figcaption data-tr="Sağkalım analizi" data-en="Survival analysis">Sağkalım analizi</figcaption></figure>
+      <figure><img loading="lazy" src="img/36-isi-haritasi-tr.webp" data-img="36-isi-haritasi" alt="" width="1200" height="828"><figcaption data-tr="Kümelenmiş ısı haritası" data-en="Clustered heat map">Kümelenmiş ısı haritası</figcaption></figure>
+      <figure><img loading="lazy" src="img/35-ic50-tr.webp" data-img="35-ic50" alt="" width="1200" height="828"><figcaption data-tr="Doz–yanıt ve IC50" data-en="Dose–response and IC50">Doz–yanıt ve IC50</figcaption></figure>
+      <figure><img loading="lazy" src="img/37-tauc-tr.webp" data-img="37-tauc" alt="" width="1200" height="828"><figcaption data-tr="Tauc bant aralığı" data-en="Tauc band gap">Tauc bant aralığı</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow" data-tr="Geliştirme yaklaşımı" data-en="Development approach">Geliştirme yaklaşımı</div>
+  <h2 data-tr="Araştırmacıların ihtiyaçlarına odaklanıyoruz" data-en="Focused on researchers' needs">Araştırmacıların ihtiyaçlarına odaklanıyoruz</h2>
+  <div class="steps">
+    <div class="card"><h3 data-tr="İhtiyaçları anlama" data-en="Understanding needs">İhtiyaçları anlama</h3><p data-tr="Bilimsel araştırmalardaki veri analizi ihtiyaçlarını değerlendiriyoruz." data-en="We assess data analysis needs in scientific research.">Bilimsel araştırmalardaki veri analizi ihtiyaçlarını değerlendiriyoruz.</p></div>
+    <div class="card"><h3 data-tr="Araştırma ve geliştirme" data-en="Research and development">Araştırma ve geliştirme</h3><p data-tr="Farklı bilim alanlarına yönelik analiz araçları geliştiriyoruz." data-en="We develop analysis tools for different scientific disciplines.">Farklı bilim alanlarına yönelik analiz araçları geliştiriyoruz.</p></div>
+    <div class="card"><h3 data-tr="Bilimsel doğrulama" data-en="Scientific validation">Bilimsel doğrulama</h3><p data-tr="Sonuçların güvenilirliğine yönelik doğrulama çalışmalarımız sürüyor." data-en="Our validation work on the reliability of results is ongoing.">Sonuçların güvenilirliğine yönelik doğrulama çalışmalarımız sürüyor.</p></div>
+  </div>
+</section>
+
+<section style="background:#0D1626" id="ekip">
+  <div class="wrap">
+    <div class="eyebrow" data-tr="Uzmanlık alanları" data-en="Areas of expertise">Uzmanlık alanları</div>
+    <h2 data-tr="Disiplinler arası Ar-Ge yaklaşımı" data-en="An interdisciplinary R&D approach">Disiplinler arası Ar-Ge yaklaşımı</h2>
+    <div class="team">
+      <div class="card"><h3 data-tr="Fizik ve Malzeme Bilimi" data-en="Physics and Materials Science">Fizik ve Malzeme Bilimi</h3></div>
+      <div class="card"><h3 data-tr="Biyoloji ve Sağlık Araştırmaları" data-en="Biology and Health Research">Biyoloji ve Sağlık Araştırmaları</h3></div>
+      <div class="card"><h3 data-tr="Yazılım Mühendisliği" data-en="Software Engineering">Yazılım Mühendisliği</h3></div>
+      <div class="card"><h3 data-tr="Veri Bilimi ve Yapay Zekâ" data-en="Data Science and AI">Veri Bilimi ve Yapay Zekâ</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="iletisim">
+  <div class="cta">
+    <h2 data-tr="Araştırma ve geliştirme aşamasında" data-en="Research and development in progress">Araştırma ve geliştirme aşamasında</h2>
+    <p data-tr="Sipylon, bilimsel veri analizi için geliştirilmekte olan bir Ar-Ge prototipidir. Bu sayfa yalnızca proje tanıtımı amaçlıdır." data-en="Sipylon is an R&D prototype under development for scientific data analysis. This page is for project information only.">Sipylon, bilimsel veri analizi için geliştirilmekte olan bir Ar-Ge prototipidir. Bu sayfa yalnızca proje tanıtımı amaçlıdır.</p>
+    <a class="btn ghost" href="#moduller" data-tr="Modülleri keşfedin" data-en="Explore the modules">Modülleri keşfedin</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Sipylon</span>
+</div></footer>
+
+<dialog class="lightbox" id="lb" onclick="this.close()"><img alt=""></dialog>
+<script>
+var player=document.getElementById('film');
+var fallback=document.querySelector('.film-error');
+player.addEventListener('error',function(){fallback.hidden=false;});
+player.addEventListener('loadeddata',function(){fallback.hidden=true;});
+function playIntro(lang){
+  if(player.lang===lang && !player.error)return;
+  fallback.hidden=true;
+  player.lang=lang;
+  player.setAttribute('aria-label',lang==='tr'?'Sipylon tanıtım videosu':'Introducing Sipylon');
+  player.poster='video/cover-'+lang+'.webp';
+  player.src='video/sipylon-'+lang+'.mp4?v=rd';
+  fallback.querySelector('a').href=player.src;
+  var request=player.play();
+  if(request)request.catch(function(){ /* Native controls remain available when autoplay is blocked. */ });
+}
+function setLang(l,initial){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-'+l+']').forEach(function(e){e.textContent=e.getAttribute('data-'+l);});
+  document.querySelectorAll('img[data-img]').forEach(function(i){
+    var path='img/'+i.getAttribute('data-img')+'-'+l+'.webp';
+    if(i.getAttribute('src')!==path)i.src=path;
+    if(i.closest('figure'))i.alt=i.closest('figure').querySelector('figcaption').textContent;
+  });
+  document.getElementById('b-tr').classList.toggle('on',l==='tr');
+  document.getElementById('b-en').classList.toggle('on',l==='en');
+  document.title=l==='tr'?'Sipylon | Kodsuz bilimsel analiz ve hata kontrolü':'Sipylon | No-code scientific analysis with error checks';
+  playIntro(l);
+  if(!initial){
+    try{localStorage.setItem('sipylon-lang',l);}catch(e){}
+    var url=new URL(location.href);
+    if(url.searchParams.has('lang')){
+      url.searchParams.set('lang',l);
+      history.replaceState(null,'',url);
+    }
+  }
+}
+var choice=new URLSearchParams(location.search).get('lang');
+if(choice!=='tr' && choice!=='en'){
+  try{choice=localStorage.getItem('sipylon-lang');}catch(e){}
+}
+if(choice!=='tr' && choice!=='en')choice=(navigator.language||'tr').slice(0,2)==='tr'?'tr':'en';
+player.muted=true;
+setLang(choice,true);
+var lb=document.getElementById('lb');
+document.querySelectorAll('.gallery img, img.shot').forEach(function(i){
+  i.tabIndex=0;
+  i.setAttribute('role','button');
+  i.setAttribute('aria-haspopup','dialog');
+  i.addEventListener('click',function(){
+    var expanded=lb.querySelector('img');
+    expanded.src=i.src;
+    expanded.alt=i.alt;
+    lb.setAttribute('aria-label',i.alt);
+    lb.showModal();
+  });
+  i.addEventListener('keydown',function(event){
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();i.click();}
+  });
+});
+</script>
+<script>
+(() => {
+  if (!window.IntersectionObserver || !window.matchMedia) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.querySelector('.waves');
+  const ctx = canvas.getContext('2d');
+  const entrances = new Set();
+  let enabled = false, visible = false;
+
+  // The film's two moving peaks, drawn in a shallow strip below the introduction.
+  let phase = .3, last = 0, frame = 0, gradient, width, height;
+  function draw() {
+    const {sin, cos, exp} = Math;
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = gradient;
+    const lines = width < 600 ? 15 : 24;
+    const samples = width < 600 ? 80 : 160;
+    for (let j = 0; j <= lines; j++) {
+      const f = j / lines;
+      const right = 1640 - 142*sin(phase + f*3) - f*200;
+      const left = 180 - 205*cos(phase*.9 + f*3) + f*74;
+      ctx.globalAlpha = j === 0 ? .22 : .05 + .06*(1-f)**2;
+      ctx.lineWidth = j === 0 ? 1.45 : 1;
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const x = i*1920/samples;
+        const y = 64*sin(x*.0038 + f*4.2 + phase) + 38*sin(x*.006 - .94*phase + 1.5*f)
+          - 189*exp(-(((x-right)/290)**2)) - 139*exp(-(((x-left)/345)**2));
+        ctx.lineTo(i*width/samples, height*(.755 + f*.37 + .0023*y));
+      }
+      ctx.stroke();
+    }
+  }
+  function sizeWave() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    gradient = ctx.createLinearGradient(0, 0, width, 0);
+    gradient.addColorStop(0, '#428ab8');
+    gradient.addColorStop(.45, '#327aa2');
+    gradient.addColorStop(.74, '#23bdbb');
+    gradient.addColorStop(1, '#4ff1d0');
+    draw();
+  }
+  function tick(now) {
+    if (!last) last = now;
+    if (now - last >= 32) {
+      phase += Math.min(now - last, 80) * .00023;
+      last = now;
+      draw();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function syncWave() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    if (ctx && enabled && visible && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  if (ctx) {
+    sizeWave();
+    window.addEventListener('resize', sizeWave);
+    document.addEventListener('visibilitychange', syncWave);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncWave();
+    }).observe(canvas);
+  }
+
+  // Keep the final, localised values in the document throughout the count.
+  function countUp(group) {
+    const format = new Intl.NumberFormat(document.documentElement.lang, {
+      minimumFractionDigits: 3, maximumFractionDigits: 3
+    });
+    const entries = Array.from(group.querySelectorAll('b'), number => {
+      const layer = document.createElement('span');
+      layer.setAttribute('aria-hidden', 'true');
+      number.append(layer);
+      return {layer, value: Number(number.dataset.en)};
+    });
+    const start = performance.now();
+    function update(now) {
+      const progress = Math.min(1, Math.max(0, (now - start)/1050));
+      if (!enabled || progress === 1 || !entries[0].layer.isConnected) {
+        entries.forEach(({layer}) => layer.remove());
+        return;
+      }
+      const fraction = 1 - (1-progress)**3;
+      entries.forEach(({layer, value}) => { layer.textContent = format.format(value*fraction); });
+      requestAnimationFrame(update);
+    }
+    update(start);
+  }
+  const enter = new IntersectionObserver((entries, observer) => {
+    for (const {target, isIntersecting, intersectionRatio} of entries) {
+      const stats = target.classList.contains('stat');
+      if (!isIntersecting || (stats && intersectionRatio < .4)) continue;
+      observer.unobserve(target);
+      if (!enabled) continue;
+      if (stats) countUp(target);
+      else if (target.animate) {
+        const animation = target.animate([
+          {opacity: .12, transform: 'translateY(14px)'},
+          {opacity: 1, transform: 'translateY(0)'}
+        ], {duration: 510, easing: 'cubic-bezier(.2,.65,.3,1)'});
+        entrances.add(animation);
+        animation.onfinish = animation.oncancel = () => entrances.delete(animation);
+      }
+    }
+  }, {threshold: [0, .4]});
+  function applyEffects() {
+    enabled = !reduce.matches;
+    document.documentElement.classList.toggle('motion', enabled);
+    if (!enabled) entrances.forEach(animation => animation.cancel());
+    syncWave();
+  }
+  if (reduce.addEventListener) reduce.addEventListener('change', applyEffects);
+  else reduce.addListener(applyEffects);
+  applyEffects();
+  const stat = document.querySelector('.stat'); if (stat) enter.observe(stat);
+  document.querySelectorAll('.leak, .wrap > h2, .card, .gallery figure, .cta').forEach(el => {
+    if (el.getBoundingClientRect().top >= window.innerHeight) enter.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
